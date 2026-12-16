@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maaş hesaplama</title>
+<meta name="claude:search" content="Türkçe maaş hesaplama: maaşını net ya da brüt olarak elle yazıp bu ay eline geçen tutarı görürsün; gece mesaisi için sabit ödeme, iş olmayan gün kesintisi, elden ek ödeme ve avans kesintisi, ödenmeyen mesainin kanuni karşılığı ve 2027 asgari ücret zammıyla yeni maaş. Lacivert zeminli, sarı büyük rakamlı, kartlardan oluşan mobil hesaplayıcı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--card:#15214f;--well:#08102b;--line:#2b3a7c;--ink:#eef1ff;--mute:#aab4de;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#ff8a73}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif}
+h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:800;margin:0}
+h2{font-size:21px;line-height:1.2;font-weight:800;margin:0 0 12px}
+p{margin:0}
+main,header{max-width:560px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+main{display:grid;gap:16px;padding-bottom:32px}
+.card{background:var(--card);border-radius:20px;padding:20px}
+.hero{background:var(--card);border-radius:22px;padding:22px 20px}
+.lbl{color:var(--mute);font-size:15px}
+.big{font-size:clamp(44px,13vw,60px);line-height:1.05;font-weight:800;color:var(--yel);margin:4px 0 14px;white-space:nowrap}
+.big small{font-size:.42em}
+.sum{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sum li,.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.v{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.plus{color:var(--teal)}.minus{color:var(--red)}
+.gross{color:var(--mute);font-size:15px;margin-top:10px}
+details>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--teal)}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+";font:800 22px/1 "Red Hat Display",sans-serif;width:18px}
+details[open]>summary::before{content:"−"}
+.more{margin-top:8px;border-top:1px solid var(--line);padding-top:4px}
+.rows{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.rows small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.rows li.tot{border-top:1px solid var(--line);padding-top:8px}
+.q{font-weight:700;margin:14px 0 8px}
+.hint{color:var(--mute);font-size:15px}
+.seg,.chips{display:flex;flex-wrap:wrap;gap:4px;background:var(--well);padding:4px;border-radius:14px}
+.seg button,.chips button{flex:1 1 auto;min-height:48px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;padding:8px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.chips{background:transparent;padding:0;gap:8px}
+.chips button{flex:0 1 auto;min-height:44px;background:var(--well);border:1px solid var(--line);font-size:15px;color:var(--ink)}
+.ctr{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ctr.first{border-top:0;padding-top:0}
+.ctr.sub{border-top:0;padding-top:0}
+.ctr b{display:block;line-height:1.3}
+.ctr .hint{display:block;font-size:14px;margin-top:2px}
+.step{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;background:var(--well);border:1px solid var(--line);border-radius:12px;min-height:50px}
+.step button{height:50px;border:0;background:transparent;font-size:26px;font-weight:700;color:var(--yel);cursor:pointer}
+.step input{border:0;background:transparent;text-align:center;font-size:22px;font-weight:800;padding:0;min-height:48px}
+input,select{font-family:inherit;font-weight:500;font-size:17px;line-height:1.3;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:12px;min-height:50px;padding:10px 14px;width:100%}
+input.tl{text-align:right;font-weight:700}
+.salin{font-size:28px;font-weight:800;text-align:left;min-height:60px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.res{background:var(--well);border-radius:14px;padding:14px;margin:12px 0 10px}
+.res b{color:var(--yel)}
+.res b.up{color:var(--teal)}
+.echo{color:var(--mute);font-size:14px;margin-top:6px;min-height:21px}
+.link{border:0;background:transparent;color:var(--teal);font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0;cursor:pointer;text-decoration:underline}
+.foot{color:var(--mute);font-size:14px;text-align:center;padding:0 8px}
+</style>
+</head>
+<body>
+<header>
+ <h1>Maaş hesaplama</h1>
+</header>
+<main>
+ <section class="hero" aria-live="polite">
+  <p class="lbl" id="when">Bu ay eline geçen</p>
+  <p class="big"><span id="oNet">—</span><small> TL</small></p>
+  <ul class="sum" id="sum"></ul>
+  <p class="gross" id="gross"></p>
+  <details class="more">
+   <summary>Kesintileri göster</summary>
+   <ul class="rows" id="rows"></ul>
+  </details>
+ </section>
+
+ <section class="card">
+  <h2>Maaşın</h2>
+  <label for="sal" class="lbl">Maaşını yaz (TL)</label>
+  <input id="sal" class="salin" inputmode="decimal" autocomplete="off" placeholder="ör. 44.040">
+  <p class="echo" id="salEcho"></p>
+  <p class="q">Bu tutar ne?</p>
+  <div class="seg" id="refSeg">
+   <button type="button" data-r="net">Elime geçen (net)</button>
+   <button type="button" data-r="gross">Brüt</button>
+  </div>
+  <p class="hint" style="margin-top:8px">Bilmiyorsan bordrona bak: “net ödenen” satırındaki rakamsa net, en üstteki rakamsa brüt.</p>
+  <p class="q">Hızlı doldur</p>
+  <div class="chips" id="chips">
+   <button type="button" data-q="0">Asgari ücret</button>
+   <button type="button" data-q="0.25">Asgari brüt + 1/4</button>
+   <button type="button" data-q="0.3333333333333333">Asgari brüt + 1/3</button>
+   <button type="button" data-q="0.5">Asgari brüt + 1/2</button>
+  </div>
+  <div class="ctr" style="margin-top:14px">
+   <div><b>Hangi ay?</b><span class="hint">Asgari ücretin üstündeki maaşlarda vergi aya göre değişir.</span></div>
+   <select id="mon"></select>
+  </div>
+  <p class="hint" id="rate"></p>
+ </section>
+
+ <section class="card">
+  <h2>Bu ay</h2>
+  <div class="ctr first">
+   <div><b>Gece 00:00'dan sonra çıktığın gün</b></div>
+   <div class="step"><button type="button" data-f="n" data-d="-1" aria-label="Azalt">−</button><input id="i-n" inputmode="numeric" aria-label="Gece mesaisi gün sayısı"><button type="button" data-f="n" data-d="1" aria-label="Artır">+</button></div>
+  </div>
+  <div class="ctr sub">
+   <div><b>Gece başına ödenen</b><span class="hint">TL</span></div>
+   <input id="flat" class="tl" inputmode="decimal" autocomplete="off">
+  </div>
+  <div class="seg" id="mpSeg" style="margin-bottom:12px">
+   <button type="button" data-r="cash">Elden veriliyor</button>
+   <button type="button" data-r="gross">Bordroda (kesintili)</button>
+  </div>
+  <div class="ctr">
+   <div><b>İş olmayan (ücretsiz) gün</b><span class="hint" id="dHint"></span></div>
+   <div class="step"><button type="button" data-f="d" data-d="-1" aria-label="Azalt">−</button><input id="i-d" inputmode="numeric" aria-label="Ücretsiz gün sayısı"><button type="button" data-f="d" data-d="1" aria-label="Artır">+</button></div>
+  </div>
+  <div class="ctr">
+   <div><b>Elden ek ödeme</b><span class="hint">Prim, yol, yemek vb. Eline geçene eklenir.</span></div>
+   <input id="bon" class="tl" inputmode="decimal" autocomplete="off" placeholder="0">
+  </div>
+  <div class="ctr">
+   <div><b>Kesinti</b><span class="hint">Avans, borç vb. Eline geçenden düşülür.</span></div>
+   <input id="adv" class="tl" inputmode="decimal" autocomplete="off" placeholder="0">
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Ödenmeyen mesai</h2>
+  <p class="hint">00:00'dan önce çıktığın için para almadığın geç günler.</p>
+  <div class="ctr" style="margin-top:12px">
+   <div><b>Kaç gün geç çıktın?</b></div>
+   <div class="step"><button type="button" data-f="u" data-d="-1" aria-label="Azalt">−</button><input id="i-u" inputmode="numeric" aria-label="Geç çıkılan gün sayısı"><button type="button" data-f="u" data-d="1" aria-label="Artır">+</button></div>
+  </div>
+  <div class="ctr">
+   <div><b>Genelde kaçta çıktın?</b></div>
+   <input type="time" id="ux">
+  </div>
+  <div class="ctr">
+   <div><b>Normal çıkış saatin</b></div>
+   <input type="time" id="we">
+  </div>
+  <p class="res" id="uOut"></p>
+  <p class="hint">Ödenmeyen mesai için 5 yıl içinde hak arayabilirsin; çıkış saatlerini not etmen işine yarar. Ücretsiz bilgi: ALO 170.</p>
+ </section>
+
+ <section class="card">
+  <h2>2027'de</h2>
+  <div class="ctr first">
+   <div><b>Asgari ücret</b><span class="hint">Eline geçen, TL</span></div>
+   <input id="mw27" class="tl" inputmode="decimal" autocomplete="off">
+  </div>
+  <div class="ctr">
+   <div><b>2027 maaşın</b><span class="hint" id="s27Hint"></span></div>
+   <input id="s27" class="tl" inputmode="decimal" autocomplete="off">
+  </div>
+  <button type="button" class="link" id="s27auto">Asgari ücretle aynı oranda artır</button>
+  <p class="res" id="yOut"></p>
+  <p class="hint">2027 asgari ücreti henüz açıklanmadı. Açıklanınca yukarıya yaz.</p>
+ </section>
+
+ <p class="foot">Tahmini hesaptır, bordronun yerine geçmez. 2026 resmî oranlarıyla; 2027 vergi dilimleri tahminidir.</p>
+</main>
+
+<script>
+{
+const MON=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const DEF={
+ 2026:{mw:28075.5,sgk:14,iss:1,dm:7.59,tav:9,b1:190000,b2:400000,b3:1500000,b4:5300000},
+ 2027:{mw:36500,sgk:14,iss:1,dm:7.59,tav:9,b1:240000,b2:500000,b3:1900000,b4:6700000}
+};
+const LIM={n:31,d:29,u:31};
+const KEY='maas-elle-v1';
+const $=id=>document.getElementById(id);
+const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const nf=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const nfx=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2});
+const nf1=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const tl=v=>nf.format(v)+' TL';
+const now=new Date(),cy=now.getFullYear(),cm=now.getMonth()+1;
+const Y=cy>=2027?2027:2026,M0=cy===Y?cm:(Y===2026?12:1);
+
+let st={sal:'44.040',ref:'net',mon:M0,n:'0',flat:'3.000',mp:'cash',d:'0',bon:'',adv:'',u:'0',ux:'22:00',we:'17:30',mw27:'36.500',s27:''};
+try{
+ const s=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(s&&typeof s==='object')st={...st,...s};
+ else{const o=JSON.parse(localStorage.getItem('maas-basit-v1')||'null');
+  if(o&&typeof o==='object')for(const k of['n','d','u'])if(o[k]!=null)st[k]=String(o[k]);
+  if(o&&o.ref)st.ref=o.ref;if(o&&o.mp)st.mp=o.mp;if(o&&o.ux)st.ux=o.ux;if(o&&o.we)st.we=o.we;
+  if(o&&o.flat)st.flat=nfx.format(o.flat);if(o&&o.mw27)st.mw27=nfx.format(o.mw27);}
+}catch(e){}
+for(const k of Object.keys(st))if(k!=='mon'&&st[k]!=null&&typeof st[k]!=='string')st[k]=String(st[k]);
+st.mon=Math.min(12,Math.max(1,+st.mon||M0));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+// "44 bin", "44.040", "44040", "28.075,50", "44" (= 44 bin) gibi yazımları okur
+function parse(raw,auto){
+ let s=String(raw??'').toLowerCase().replace(/tl|₺|\s/g,'');
+ let mul=1;
+ if(s.endsWith('bin')){mul=1e3;s=s.slice(0,-3)}
+ if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+ else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ let v=Number(s);
+ if(!s||!isFinite(v)||v<0)return NaN;
+ if(!(mul===1e3&&v>=1000))v*=mul;
+ if(auto&&mul===1&&v>0&&v<1000)v*=1000;
+ return r2(v);
+}
+const num=(s,auto)=>{const v=parse(s,auto);return isFinite(v)?v:0};
+const cnt=k=>{const v=parseInt(String(st[k]).replace(/\D/g,''),10);return isFinite(v)?Math.min(LIM[k],Math.max(0,v)):0};
+const toMin=v=>{const a=/^(\d{1,2}):(\d{2})/.exec(v||'');return a?(+a[1])*60+(+a[2]):NaN};
+const shift=x=>x<=510?x+1440:x;
+
+// --- hesap motoru (2026 resmî oranlar; 2027 tahmini) ---
+function P(y){
+ const s={...DEF[y]};if(y===2027){const v=parse(st.mw27,true);if(v>0)s.mw=v}
+ const mwG=r2(s.mw/(1-(s.sgk+s.iss)/100));
+ return{...s,mwG,dmR:s.dm/1000,br:[[s.b1,.15],[s.b2,.2],[s.b3,.27],[s.b4,.35],[Infinity,.4]]};
+}
+function tax(x,br){let t=0,prev=0;for(const[l,r]of br){if(x<=prev)break;t+=(Math.min(x,l)-prev)*r;prev=l}return t}
+function fullBase(G,p){const fb=Math.min(G,p.mwG*p.tav);return G-r2(fb*p.sgk/100)-r2(fb*p.iss/100)}
+function calc(G,m,w,p,cp,X=0){
+ const f=w/30,g=r2(r2(G*f)+X);
+ const sb=Math.min(g,p.mwG*p.tav*f);
+ const sgk=r2(sb*p.sgk/100),iss=r2(sb*p.iss/100);
+ if(cp==null)cp=fullBase(G,p)*(m-1);
+ const hes=r2(tax(cp+g-sgk-iss,p.br)-tax(cp,p.br));
+ const mwb=p.mwG-r2(p.mwG*p.sgk/100)-r2(p.mwG*p.iss/100),mcp=mwb*(m-1);
+ const ist=r2(tax(mcp+mwb*f,p.br)-tax(mcp,p.br));
+ const gv=Math.max(0,r2(hes-ist));
+ const dv=Math.max(0,r2(r2(g*p.dmR)-r2(p.mwG*f*p.dmR)));
+ return{g,sgk,iss,gv,dv,net:r2(g-sgk-iss-gv-dv)};
+}
+function solve(net,m,p,cp){
+ let lo=0,hi=Math.max(net*2,1000);
+ while(calc(hi,m,30,p,cp).net<net)hi*=2;
+ for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(calc(mid,m,30,p,cp).net<net)lo=mid;else hi=mid}
+ return r2(hi);
+}
+function sal(y,m,amt,ref){
+ if(!(amt>0))return null;
+ const p=P(y);
+ if(ref==='gross')return{p,m,amt,ref,G:amt};
+ let cp=0,G=0;
+ for(let k=1;k<=m;k++){G=solve(amt,k,p,cp);if(k<m)cp+=fullBase(G,p)}
+ return{p,m,amt,ref,G,cp};
+}
+// kanuna göre fazla mesai (saatlik ücretin 1,5 katı), eline geçen
+function legal(I,w,h){
+ if(!(h>0))return 0;
+ if(I.ref==='net')return r2(I.amt/225*1.5*h);
+ const b=calc(I.G,I.m,w,I.p,I.cp).net;
+ return r2(calc(I.G,I.m,w,I.p,I.cp,r2(I.G/225*1.5*h)).net-b);
+}
+
+// --- girişleri doldur ---
+$('mon').innerHTML=MON.map((n,i)=>`<option value="${i+1}">${n} ${Y}</option>`).join('');
+for(const k of['sal','flat','bon','adv','ux','we','mw27'])$(k).value=st[k];
+for(const k in LIM)$('i-'+k).value=st[k];
+$('mon').value=st.mon;
+
+function render(){
+ for(const b of document.querySelectorAll('#refSeg button'))b.setAttribute('aria-pressed',String(b.dataset.r===st.ref));
+ for(const b of document.querySelectorAll('#mpSeg button'))b.setAttribute('aria-pressed',String(b.dataset.r===st.mp));
+
+ const amt=parse(st.sal,true);
+ $('salEcho').textContent=amt>0?`= ${tl(amt)} ${st.ref==='net'?'eline geçen':'brüt'}`:'Bir tutar yaz, ör. 44.040 ya da 44 bin.';
+ const M=st.mon,I=sal(Y,M,amt,st.ref);
+ const p6=P(2026),p7=P(2027);
+
+ if(!I){
+  $('oNet').textContent='—';
+  for(const id of['sum','rows'])$(id).innerHTML='';
+  for(const id of['gross','rate','dHint','uOut','yOut','s27Hint'])$(id).textContent='';
+  return;
+ }
+ const p=I.p,n=cnt('n'),d=cnt('d'),u=cnt('u'),w=30-d;
+ const flat=num(st.flat,false),bon=num(st.bon,false),adv=num(st.adv,false);
+ const full=calc(I.G,M,30,p,I.cp),part=calc(I.G,M,w,p,I.cp);
+ const night=r2(n*flat);
+ let c=part,nightNet=0;
+ if(night>0){
+  if(st.mp==='cash')nightNet=night;
+  else{c=calc(I.G,M,w,p,I.cp,night);nightNet=r2(c.net-part.net)}
+ }
+ const cash=st.mp==='cash'?night:0;
+ const net=r2(c.net+cash+bon-adv);
+
+ // sonuç
+ $('when').textContent=`Bu ay eline geçen (${MON[M-1]} ${Y})`;
+ $('oNet').textContent=nf.format(net);
+ const S=[['Maaşın',full.net,'']];
+ if(n)S.push([`Gece mesaisi (${n} gün)`,nightNet,'plus']);
+ if(bon)S.push(['Elden ek ödeme',bon,'plus']);
+ if(d)S.push([`İş olmayan gün (${d})`,-r2(full.net-part.net),'minus']);
+ if(adv)S.push(['Kesinti (avans vb.)',-adv,'minus']);
+ $('sum').innerHTML=S.length>1?S.map(([l,v,k])=>`<li><span>${l}</span><span class="v ${k}">${v<0?'−':k?'+':''}${nf.format(Math.abs(v))}</span></li>`).join(''):'';
+ $('gross').textContent=`Bordrodaki brüt: ${tl(c.g)}`;
+ const R=[
+  ['Brüt',c.g,'Kesintilerden önceki maaş.'],
+  ['SGK primi (%14)',-c.sgk,'Emeklilik ve sağlık sigortan için.'],
+  ['İşsizlik primi (%1)',-c.iss,'İşsiz kalırsan alacağın maaş için.'],
+  ['Gelir vergisi',-c.gv,c.gv?'Sadece asgari ücreti aşan kısımdan alınır; yıl sonuna doğru artar.':'Asgari ücretten gelir vergisi alınmaz.'],
+  ['Damga vergisi',-c.dv,c.dv?'Asgari ücreti aşan kısımdan binde 7,59.':'Asgari ücretten damga vergisi alınmaz.'],
+  ...(cash?[['Elden gece mesaisi',cash,'Bordroya girmez, kesinti yapılmaz.']]:[]),
+  ...(bon?[['Elden ek ödeme',bon,'']]:[]),
+  ...(adv?[['Kesinti (avans vb.)',-adv,'']]:[]),
+  ['Eline geçen',net,'','tot']
+ ];
+ $('rows').innerHTML=R.map(([l,v,s,cls])=>`<li${cls?` class="${cls}"`:''}><span>${l}</span><span class="v">${v<0?'−':''}${nf.format(Math.abs(v))}</span>${s?`<small>${s}</small>`:''}</li>`).join('');
+
+ // maaş bilgisi
+ const low=I.G<p.mwG-0.01;
+ $('rate').innerHTML=`Günlük ücretin ${tl(full.net/30)}, saatlik ${tl(full.net/225)} (eline geçen).`+(low?' <span class="minus">Bu tutar asgari ücretin altında.</span>':'');
+
+ // bu ay
+ $('dHint').textContent=`Her biri yaklaşık ${tl(r2(full.net-calc(I.G,M,29,p,I.cp).net))} eksik`;
+
+ // ödenmeyen mesai
+ const per=Math.max(0,shift(toMin(st.ux))-shift(isFinite(toMin(st.we))?toMin(st.we):1050))/60;
+ const hb=st.ref==='net'?I.amt/225:I.G/225,unit=st.ref==='net'?'net':'brüt';
+ const rateTxt=`Saatlik ücretin ${tl(hb)} ${unit}; kanuna göre mesai saati 1,5 katı: ${tl(hb*1.5)}.`;
+ if(!isFinite(per)||per===0)$('uOut').innerHTML=`Çıkış saatini normal çıkış saatinden sonra seç. ${rateTxt}`;
+ else if(u){
+  const h=r2(u*per);
+  $('uOut').innerHTML=`Toplam <b>${nfx.format(h)} saat</b> ödenmeyen mesai. Kanuna göre bunun için eline yaklaşık <b>${tl(legal(I,w,h))}</b> geçmesi gerekirdi. ${rateTxt}`;
+ }else{
+  $('uOut').innerHTML=`Bir gün ${nfx.format(per)} saat mesai eder; kanuna göre eline yaklaşık <b>${tl(legal(I,w,per))}</b> geçmesi gerekir. Gün sayısını girince toplamı görürsün.`;
+ }
+
+ // 2027
+ const ratio=p7.mwG/p6.mwG,auto27=r2(amt*ratio),man=!!st.s27.trim();
+ const s27=man?parse(st.s27,true):auto27;
+ if(!man&&document.activeElement!==$('s27'))$('s27').value=nf.format(auto27);
+ $('s27auto').hidden=!man;
+ $('s27Hint').textContent=(st.ref==='net'?'Eline geçen':'Brüt')+(man?', senin yazdığın':`, asgari ücretle %${nf1.format((ratio-1)*100)} artarak`);
+ if(Y===2026&&s27>0){
+  const B=sal(2027,1,s27,st.ref),nb=st.ref==='net'?s27:calc(B.G,1,30,B.p).net,up=r2(nb-full.net);
+  $('yOut').innerHTML=`Ocak 2027'de eline <b>${tl(nb)}</b> geçer`+(st.ref==='gross'?` (brüt ${tl(s27)})`:'')+`. Şimdikinden <b class="up">${up>=0?'+':'−'}${tl(Math.abs(up))}</b> ${up>=0?'fazla':'az'}.`;
+ }else $('yOut').textContent=s27>0?'':'2027 maaşını yaz.';
+}
+
+const go=()=>{save();render()};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-f]');if(!b)return;
+ const k=b.dataset.f;st[k]=String(Math.min(LIM[k],Math.max(0,cnt(k)+ +b.dataset.d)));$('i-'+k).value=st[k];go();
+});
+for(const k in LIM){
+ $('i-'+k).addEventListener('input',e=>{st[k]=e.target.value;go()});
+ $('i-'+k).addEventListener('change',e=>{st[k]=String(cnt(k));e.target.value=st[k];go()});
+}
+for(const k of['sal','flat','bon','adv','mw27','s27'])$(k).addEventListener('input',e=>{st[k]=e.target.value;go()});
+for(const k of['ux','we'])$(k).addEventListener('change',e=>{if(e.target.value){st[k]=e.target.value;go()}});
+$('mon').addEventListener('change',e=>{st.mon=+e.target.value;go()});
+$('refSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.ref=b.dataset.r;go()}});
+$('mpSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.mp=b.dataset.r;go()}});
+$('chips').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const q=+b.dataset.q,p=P(2026);
+ if(q===0){st.sal=nfx.format(p.mw);st.ref='net'}
+ else st.sal=nfx.format(r2(p.mwG*(1+q)));
+ $('sal').value=st.sal;go();
+});
+$('s27auto').addEventListener('click',()=>{st.s27='';go()});
+render();
+}
+</script>
+</body>
+</html>

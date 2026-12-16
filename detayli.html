@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maaş hesaplama</title>
+<meta name="claude:search" content="Türkçe maaş hesaplama aracı: asgari ücrete göre brütten nete ve netten brüte hesap, fazla mesai, Pazar ve resmî tatil çalışması, işyerinin sabit ücretle ödediği gece mesaisi ve ödenmeyen saatlerin kanuni karşılığı, ücretsiz gün kesintisi, 2026 ile 2027 tahmini karşılaştırması. SGK, işsizlik primi, gelir ve damga vergisi kalem kalem gösterilir; her terimin ne demek olduğu dokununca açılır ve sonda bir rehber var. Lacivert zeminli, sarı vurgulu mobil net brüt hesaplayıcı, bordro ve mesai hesaplama.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#0f1a40;--card:#15214f;--well:#08102b;--line:#2b3a7c;--ink:#eef1ff;--mute:#aab4de;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{scroll-padding-top:16px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.mid{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.15;font-weight:800;margin:0 0 12px}
+h3{font-size:18px;line-height:1.2;margin:18px 0 10px;font-weight:700}
+p{margin:0}
+a{color:var(--teal)}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{padding-bottom:0}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:64ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scroll{overflow-x:auto}
+.toc{display:flex;gap:8px;margin-top:16px;padding-bottom:6px}
+.toc a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.grid{display:grid;gap:clamp(24px,3vw,44px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}}
+.panel{background:var(--card);border-radius:20px;padding:clamp(16px,3vw,28px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.seg,.chips{display:flex;flex-wrap:wrap;gap:4px;background:var(--well);padding:4px;border-radius:14px}
+.seg button,.chips button{flex:1 1 auto;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-weight:700;padding:8px 12px}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--blue);color:#fff}
+.chips{background:transparent;padding:0;gap:8px}
+.chips button{flex:0 1 auto;background:var(--well);border:1px solid var(--line)}
+.chips button[aria-pressed=true]{border-color:var(--blue)}
+.fig{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:baseline;margin:20px 0 6px}
+.lbl{display:block;color:var(--mute);font-size:14px}
+.big{display:block;font-size:clamp(36px,8.5vw,54px);line-height:1.05;font-weight:800;color:var(--yel);white-space:nowrap}
+.mid{display:block;font-size:clamp(22px,4.6vw,30px);line-height:1.1;font-weight:800;white-space:nowrap}
+.big small,.mid small{font-size:.45em;font-weight:700}
+.sub{color:var(--mute);font-size:15px}
+.sub b{color:var(--ink)}
+.qi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);color:var(--mute);font:700 12px/1 "Red Hat Text",sans-serif;margin-left:6px;vertical-align:2px;flex:none}
+.tap{margin:16px 0 6px;font-size:14px;color:var(--mute)}
+.rows{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.rows summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline;list-style:none;cursor:pointer;padding:4px 0;min-height:44px}
+.rows summary::-webkit-details-marker{display:none}
+.rows details[open] .qi{background:var(--yel);border-color:var(--yel);color:var(--bg)}
+.v{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.rows .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--well);overflow:hidden}
+.rows .bar i,.track i{display:block;height:100%;border-radius:inherit}
+.rows small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.rows li.tot{border-top:1px solid var(--line);padding-top:8px}
+.rows li.tot .v{color:var(--yel);font-size:18px}
+.rows li.info small{display:block}
+.exp,.why p{background:var(--well);border-radius:12px;padding:10px 12px;margin:6px 0 4px;font-size:15px;color:var(--ink)}
+.why{margin-top:2px}
+.why>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--teal);font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.why>summary::-webkit-details-marker{display:none}
+.why>summary::before{content:"?";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:12px}
+.why[open]>summary::before{background:var(--teal);color:var(--bg)}
+.day{background:var(--well);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.cmp{display:grid;gap:8px;margin-bottom:10px}
+.cr{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:10px;align-items:center}
+.track{height:14px;background:var(--well);border-radius:7px;overflow:hidden}
+.up{color:var(--teal)!important}
+.ghost{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:12px;padding:8px 16px;font-weight:700;margin-top:16px}
+.ctl{display:grid;gap:clamp(28px,4vw,40px)}
+.box{display:grid;gap:12px;margin-top:14px}
+.fld{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select{background:var(--well);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:10px 14px;width:100%;font-size:16px;font-weight:500}
+.hint{color:var(--mute);font-size:14px}
+.q{font-weight:700;font-size:15px;margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;background:var(--well);border:1px solid var(--line);border-radius:12px;min-height:48px}
+.step button{height:48px;border:0;background:transparent;font-size:24px;font-weight:700;color:var(--yel)}
+.step output{text-align:center;font-size:20px;font-weight:800}
+.step input{border:0;background:transparent;text-align:center;font-size:20px;font-weight:800;padding:0;min-height:46px}
+.note{font-size:14px;border-left:3px solid var(--red);padding:4px 0 4px 12px}
+.mon{display:grid;gap:4px;max-width:900px}
+.mon button{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:12px;align-items:center;min-height:44px;background:transparent;border:0;border-radius:10px;padding:4px 10px;text-align:left}
+.mon button[aria-pressed=true]{background:var(--card)}
+.mon button[aria-pressed=true] .track i{background:var(--yel)}
+.mon .track i{background:var(--teal)}
+#monNote{margin:-2px 0 14px;max-width:70ch}
+.mw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 40px;max-width:900px}
+.mw h3{margin-top:0}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:10px 0 0}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+#asgari>.wrap>.hint{margin-top:18px;max-width:70ch}
+#setBox>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+#setBox>summary::-webkit-details-marker{display:none}
+#setBox>summary::before{content:"+";font:800 26px/1 "Red Hat Display",sans-serif;color:var(--yel);width:20px}
+#setBox[open]>summary::before{content:"−"}
+#setBox>summary h2{margin:0}
+#setBox .scroll{margin-top:12px}
+table{border-collapse:collapse;width:100%;max-width:760px;table-layout:fixed}
+th,td{padding:6px 8px 6px 0;text-align:left;vertical-align:middle}
+th{color:var(--mute);font-weight:700;font-size:14px}
+td:first-child{font-size:15px}
+col.c1{width:40%}
+.map{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 32px}
+.map li{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line)}
+.map a{font-weight:800;font-size:17px;text-decoration:none}
+.map span{color:var(--mute);font-size:15px}
+.gl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 32px}
+.gl div{padding:12px 0;border-top:1px solid var(--line)}
+.gl dt{font-weight:800}
+.gl dd{margin:4px 0 0;color:var(--mute);font-size:15px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.log{display:grid;gap:12px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 44px;gap:8px;align-items:center}
+.lr small{grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:-2px}
+.lr small.pd{color:var(--teal)}
+.x{height:44px;width:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:24px}
+.bad{color:#ff8a73!important}
+.foot{color:var(--mute);font-size:14px;display:grid;gap:8px;max-width:80ch}
+@media(prefers-reduced-motion:no-preference){.track i,.rows .bar i{transition:width .25s}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <h1>Maaş hesaplama</h1>
+  <p class="lead">Asgari ücrete göre brüt ve net maaş, kesintiler, fazla mesai, ücretsiz gün ve 2027 tahmini. Bir kelimenin ne demek olduğunu görmek için yanındaki <span class="qi" aria-hidden="true">?</span> işaretine dokun; sayfanın sonunda tam bir rehber var.</p>
+  <nav class="scroll toc" aria-label="Bölümler">
+   <a href="#sonuc">Sonuç</a><a href="#maas">Maaşın</a><a href="#mesai">Fazla mesai</a><a href="#gece">İşyeri mesaisi</a><a href="#aylar">Ay ay</a><a href="#asgari">Asgari ücret</a><a href="#oranlar">Oranlar</a><a href="#rehber">Rehber</a>
+  </nav>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap grid">
+  <section class="panel" id="sonuc" aria-labelledby="hRes">
+   <h2 id="hRes" class="sr">Sonuç</h2>
+   <div class="seg" id="yearSeg">
+    <button type="button" data-y="2026">2026</button>
+    <button type="button" data-y="2027">2027 tahmini</button>
+   </div>
+   <div class="fig" aria-live="polite">
+    <div><span class="lbl">Ele geçen</span><span class="big"><span id="oNet">—</span><small> TL</small></span></div>
+    <div><span class="lbl">Brüt</span><span class="mid"><span id="oGross">—</span><small> TL</small></span></div>
+   </div>
+   <p class="sub" id="oSub"></p>
+   <p class="tap">Satırlara dokun, ne demek olduğu açılır.</p>
+   <ul class="rows" id="oRows"></ul>
+   <p class="sub day" id="oDay"></p>
+   <div id="cmp"></div>
+   <button type="button" class="ghost" id="copy">Özeti kopyala</button>
+   <span class="sub" id="copyMsg" role="status"></span>
+  </section>
+
+  <div class="ctl">
+   <section id="maas" aria-labelledby="hCtl">
+    <h2 id="hCtl">Maaşın nasıl belirleniyor?</h2>
+    <div class="seg" id="modeSeg">
+     <button type="button" data-m="mw">Asgari ücrete göre</button>
+     <button type="button" data-m="amt">Tutar gireceğim</button>
+    </div>
+    <p class="hint" style="margin-top:8px">Maaşın asgari ücrete bağlıysa (ör. asgari brüt + üçte biri) ilkini seç; asgari ücret değişince maaşın da kendiliğinden yeniden hesaplanır. Sabit bir tutarsa ikincisini seç.</p>
+
+    <div id="mwBox" class="box">
+     <div class="chips" id="payChips"></div>
+     <label id="customWrap" class="fld">Asgari brütün yüzde kaçı eklensin?
+      <input id="cp" inputmode="decimal" autocomplete="off" placeholder="ör. 33,33">
+     </label>
+     <p class="hint" id="payHint"></p>
+     <div id="refWrap">
+      <p class="q">Bu tutar sana nasıl ödeniyor?</p>
+      <div class="seg" id="refSeg">
+       <button type="button" data-r="net">Elime geçen</button>
+       <button type="button" data-r="gross">Brüt (bordroda)</button>
+      </div>
+      <p class="hint" style="margin-top:6px">Bordronda bu rakam “net ödenen” satırındaysa elime geçen, “brüt” satırındaysa brüt seç.</p>
+      <details class="why" data-t="netanl"><summary>Ne demek?</summary></details>
+     </div>
+    </div>
+
+    <div id="amtBox" class="box">
+     <label class="fld">Tutar
+      <input id="amt" inputmode="decimal" autocomplete="off" placeholder="ör. 43.000 ya da 43 bin">
+     </label>
+     <p class="hint" id="amtHint"></p>
+     <div class="seg" id="amtRefSeg">
+      <button type="button" data-r="gross">Brüt</button>
+      <button type="button" data-r="net">Net (elime geçen)</button>
+     </div>
+     <details class="why" data-t="brut net netanl"><summary>Ne demek?</summary></details>
+    </div>
+
+    <div class="two" style="margin-top:22px">
+     <label class="fld">Ay<select id="month"></select></label>
+     <div class="fld"><span>Ücretsiz gün</span>
+      <div class="step">
+       <button type="button" data-f="d" data-d="-1" aria-label="Ücretsiz günü azalt">−</button>
+       <output id="o-d" aria-live="polite">0</output>
+       <button type="button" data-f="d" data-d="1" aria-label="Ücretsiz günü artır">+</button>
+      </div>
+     </div>
+    </div>
+    <details class="why" data-t="dilim ucretsiz gun"><summary>Ay ve ücretsiz gün ne demek?</summary></details>
+    <p class="note" style="margin-top:8px">İşveren iş vermediği için çalışılmayan günün ücretinin kesilmesi her zaman yasal değildir. Emin değilsen ALO 170'i arayabilirsin.</p>
+   </section>
+
+   <section id="mesai" aria-labelledby="hOt">
+    <h2 id="hOt">Fazla mesai ve tatil çalışması</h2>
+    <p class="hint">İşyerin mesaiyi kanuna göre saat hesabıyla ödüyorsa burayı kullan; üstteki brüt ve ele geçen tutara eklenir. Sabit para ödüyorsa (ör. 00:00'dan sonra 3.000 TL) aşağıdaki “İşyerinin ödediği mesai” bölümünü doldur. Aynı saatleri iki yere birden yazma.</p>
+    <div class="box">
+     <div class="fld"><span>Fazla mesai (saat)</span>
+      <div class="step">
+       <button type="button" data-f="ot" data-d="-1" aria-label="Bir saat azalt">−</button>
+       <input id="ot" inputmode="decimal" autocomplete="off" aria-label="Fazla mesai saati">
+       <button type="button" data-f="ot" data-d="1" aria-label="Bir saat artır">+</button>
+      </div>
+     </div>
+     <div class="seg" id="otrSeg">
+      <button type="button" data-r="1.5">%50 zamlı (45 saat üstü)</button>
+      <button type="button" data-r="1.25">%25 zamlı (fazla süre)</button>
+     </div>
+     <p class="hint">Haftada 6 gün × 7,5 saat = 45 saat çalışıyorsan bunun üstü %50 zamlıdır. %25'i sadece sözleşmende haftalık süre 45 saatten azsa seç.</p>
+     <details class="why" data-t="fm saat"><summary>Fazla mesai ne demek?</summary></details>
+     <div class="two">
+      <div class="fld"><span>Pazar çalışılan gün</span>
+       <div class="step">
+        <button type="button" data-f="sun" data-d="-1" aria-label="Pazar gününü azalt">−</button>
+        <output id="o-sun" aria-live="polite">0</output>
+        <button type="button" data-f="sun" data-d="1" aria-label="Pazar gününü artır">+</button>
+       </div>
+      </div>
+      <div class="fld"><span>Resmî tatilde çalışılan gün</span>
+       <div class="step">
+        <button type="button" data-f="hol" data-d="-1" aria-label="Resmî tatil gününü azalt">−</button>
+        <output id="o-hol" aria-live="polite">0</output>
+        <button type="button" data-f="hol" data-d="1" aria-label="Resmî tatil gününü artır">+</button>
+       </div>
+      </div>
+     </div>
+     <details class="why" data-t="pz ub"><summary>Pazar ve resmî tatil çalışması ne demek?</summary></details>
+     <div class="sub day" id="otOut"></div>
+    </div>
+   </section>
+
+   <section id="gece" aria-labelledby="hIm">
+    <h2 id="hIm">İşyerinin ödediği mesai</h2>
+    <p class="hint">İşyerin mesaiyi kanundaki saat hesabıyla değil kendi kuralıyla ödüyorsa (ör. gece 00:00'dan sonra çıkınca, kaç saat kalırsan kal sabit 3.000 TL) burayı doldur. Ne aldığını ve kanuna göre ne alman gerektiğini yan yana gösterir.</p>
+    <h3>Normal çalışma saatlerin</h3>
+    <div class="grid4">
+     <label class="fld">Başlangıç<input type="time" id="ws"></label>
+     <label class="fld">Bitiş<input type="time" id="we"></label>
+     <label class="fld">Mola (dakika)<input id="br" inputmode="numeric" autocomplete="off"></label>
+     <label class="fld">Haftada kaç gün<input id="wd" inputmode="numeric" autocomplete="off"></label>
+    </div>
+    <p class="sub" id="nrmOut" style="margin-top:10px"></p>
+    <h3>İşyerinin kuralı</h3>
+    <div class="two">
+     <label class="fld">Şu saatten sonra çıkınca öder<input type="time" id="cut"></label>
+     <label class="fld">Gece başına ödenen (TL)<input id="flat" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <p class="q" style="margin-top:14px">Bu para nasıl veriliyor?</p>
+    <div class="seg" id="mpSeg">
+     <button type="button" data-r="cash">Elden (kesintisiz)</button>
+     <button type="button" data-r="gross">Bordroya ekleniyor</button>
+    </div>
+    <h3>Bu ay kaçta çıktın?</h3>
+    <p class="hint" style="margin-bottom:10px">Her çıkış saati için o saatte çıktığın gün sayısını + ile say. Saati değiştirebilir, yeni saat ekleyebilir, × ile silebilirsin.</p>
+    <div class="log" id="log"></div>
+    <button type="button" class="ghost" id="addT">Başka saat ekle</button>
+    <div class="sub day" id="logOut" style="margin-top:14px"></div>
+    <details class="why" data-t="im g45 g11 hak"><summary>Bunlar ne demek, haklarım ne?</summary></details>
+   </section>
+  </div>
+ </div>
+</main>
+
+<section class="band alt" id="aylar" aria-labelledby="hMon">
+ <div class="wrap">
+  <h2 id="hMon">Ay ay</h2>
+  <p class="sub" id="monNote"></p>
+  <div class="mon" id="mon"></div>
+ </div>
+</section>
+
+<section class="band" id="asgari" aria-labelledby="hMw">
+ <div class="wrap">
+  <h2 id="hMw">Asgari ücret</h2>
+  <div class="mw">
+   <div>
+    <h3>2026</h3>
+    <dl class="kv" id="mw26"></dl>
+   </div>
+   <div>
+    <h3>2027 tahmini</h3>
+    <label class="fld">Net asgari ücret
+     <input id="mw27" inputmode="decimal" autocomplete="off">
+    </label>
+    <p class="hint" id="mw27Hint"></p>
+    <dl class="kv" id="mw27o"></dl>
+   </div>
+  </div>
+  <p class="hint">Asgari ücretten gelir ve damga vergisi alınmaz, bu yüzden brüt = net ÷ 0,85 (SGK %14 + işsizlik %1). Bu kısa yol sadece asgari ücrette doğrudur; üstündeki maaşlarda vergi de hesaba girer. Komisyon 2027 rakamını açıklayınca yukarıya yaz, tüm hesaplar güncellenir.</p>
+ </div>
+</section>
+
+<section class="band alt" id="oranlar" aria-labelledby="hSet">
+ <div class="wrap">
+  <details id="setBox">
+   <summary><h2 id="hSet">Oranlar ve vergi dilimleri</h2></summary>
+   <p class="hint" style="margin-top:10px">Hesapta kullanılan oranlar. 2026 değerleri resmîdir. 2027 dilimleri %27,83 yeniden değerleme oranına göre basında çıkan tahminlerdir; tebliğ yayımlanınca buradan düzeltebilirsin.</p>
+   <div class="scroll"><table id="setT"></table></div>
+   <button type="button" class="ghost" id="reset">Varsayılan oranlara dön</button>
+  </details>
+ </div>
+</section>
+
+<section class="band" id="rehber" aria-labelledby="hReh">
+ <div class="wrap">
+  <h2 id="hReh">Rehber: nerede ne var?</h2>
+  <ul class="map">
+   <li><a href="#sonuc">Sonuç kartı</a><span>En üstteki kart. Seçtiğin yıl ve ay için eline geçen para (sarı) ve brüt maaş. Altında kesintilerin dökümü var; bir satıra dokununca ne demek olduğu açılır. Sonra 1 günlük kesinti ve 2027'de maaşının ne olacağı.</span></li>
+   <li><a href="#maas">Maaşın nasıl belirleniyor?</a><span>Maaşını tanımladığın yer: asgari ücrete bağlı mı, sabit tutar mı; elime geçen mi, brüt mü. Hangi ayı hesapladığın ve ücretsiz gün sayısı da burada.</span></li>
+   <li><a href="#mesai">Fazla mesai ve tatil çalışması</a><span>Mesain kanuna göre saatle ödeniyorsa: bu ayki fazla mesai saatini, Pazar ve resmî tatilde çalıştığın günleri gir. Saatlik ve günlük ücretin, ek çalışmanın eline ne kadar ekleyeceği burada yazar.</span></li>
+   <li><a href="#gece">İşyerinin ödediği mesai</a><span>Mesain işyerinin kendi kuralıyla ödeniyorsa (ör. 00:00'dan sonra sabit 3.000 TL): normal saatlerini, işyerinin kuralını ve bu ay kaçta çıktığını gir. Ne aldığını, kanuna göre ne alman gerektiğini ve aradaki farkı gösterir.</span></li>
+   <li><a href="#aylar">Ay ay</a><span>Aynı maaşla yılın her ayında eline ne geçeceği. Vergi biriktikçe tutar değişebilir. Bir aya dokununca üstteki sonuç o aya göre hesaplanır.</span></li>
+   <li><a href="#asgari">Asgari ücret</a><span>2026 resmî asgari ücret ve 2027 tahmini. 2027 rakamı açıklanınca buraya yaz, bütün hesaplar güncellenir.</span></li>
+   <li><a href="#oranlar">Oranlar ve vergi dilimleri</a><span>Hesapta kullanılan oranlar. Yasa değişirse buradan düzeltebilirsin; “Varsayılan oranlara dön” her şeyi geri alır.</span></li>
+  </ul>
+  <h3>Terimler</h3>
+  <dl class="gl">
+   <div id="g-brut"><dt>Brüt maaş</dt><dd>Kesintilerden önceki maaş; bordronun en üstünde yazar. Sözleşmede ve zam konuşulurken genelde brüt kullanılır.</dd></div>
+   <div id="g-net"><dt>Ele geçen (net)</dt><dd>Bütün kesintiler düştükten sonra hesabına yatan para.</dd></div>
+   <div id="g-sgk"><dt>SGK primi (%14)</dt><dd>Senin payına düşen sigorta primi: %9 emeklilik, %5 genel sağlık sigortası. Emekliliğin ve hastane, ilaç gibi sağlık hizmetin bu primlerle karşılanır. Brütün SGK tavanına kadar olan kısmından kesilir.</dd></div>
+   <div id="g-iss"><dt>İşsizlik primi (%1)</dt><dd>İşten çıkarılırsan alabileceğin işsizlik maaşı için kesilir. İşveren de ayrıca %2 öder.</dd></div>
+   <div id="g-gv"><dt>Gelir vergisi</dt><dd>Brütten SGK ve işsizlik primi düşülünce kalan tutardan (vergi matrahı) hesaplanır. Oran %15'ten başlar, yıl içinde biriken matraha göre %40'a kadar çıkar. Hesaplanan vergiden asgari ücret istisnası düşülür, kalanı maaşından kesilir.</dd></div>
+   <div id="g-ist"><dt>Asgari ücret istisnası</dt><dd>Asgari ücretin vergisi kimseden alınmaz. Maaşın ne olursa olsun, hesaplanan gelir vergisinden asgari ücrete düşen vergi kadar indirilir. Bu yüzden asgari ücretli hiç gelir vergisi ödemez; daha fazla kazanan sadece aradaki fark için öder.</dd></div>
+   <div id="g-dv"><dt>Damga vergisi</dt><dd>Brütün binde 7,59'u. Asgari ücret kadar kısmı muaftır, sadece asgari ücreti aşan kısımdan alınır.</dd></div>
+   <div id="g-dilim"><dt>Vergi dilimi ve birikmiş matrah</dt><dd>Gelir vergisi oranı, yıl başından beri biriken matrahına göre artar. 2026'da birikmiş matrah 190.000 TL'ye kadar %15, 400.000 TL'ye kadar %20, 1.500.000 TL'ye kadar %27, 5.300.000 TL'ye kadar %35, üstü %40. Bu yüzden aynı brütle yılın sonlarına doğru eline daha az geçebilir; Ocak'ta sayaç sıfırlanır. Ay seçimi bu yüzden önemli.</dd></div>
+   <div id="g-tavan"><dt>SGK tavanı</dt><dd>SGK primi en fazla asgari brütün 9 katı üzerinden kesilir (2026'da 297.270 TL). Maaşın bunun üstündeyse aşan kısımdan prim alınmaz, ama vergi alınır.</dd></div>
+   <div id="g-netanl"><dt>Net anlaşmalı maaş</dt><dd>Maaşın “eline şu kadar geçecek” diye konuşulduysa vergi artışını işveren üstlenir: eline her ay aynı tutar geçer, bordrodaki brüt aydan aya değişir. Bordronda brüt sabit kalıp net değişiyorsa maaşın brüt anlaşmalıdır.</dd></div>
+   <div id="g-ucretsiz"><dt>Ücretsiz gün</dt><dd>Çalışmadığın ve ücretinin ödenmediği gün (ücretsiz izin, devamsızlık, iş olmaması). Maaşlarda ay her zaman 30 gün sayılır; bir günün ücreti aylığın 30'da biridir.</dd></div>
+   <div id="g-gun"><dt>SGK günü</dt><dd>SGK'ya bildirilen çalışma günü; emeklilik için gün sayın buradan birikir. Tam ay 30 gündür, ücretsiz günler eksik bildirilir. e-Devlet'te “SGK Tescil ve Hizmet Dökümü”nden kontrol edebilirsin.</dd></div>
+   <div id="g-saat"><dt>Saatlik ve günlük ücret</dt><dd>Günlük ücret = aylık ÷ 30. Saatlik ücret = aylık ÷ 225 (30 gün × 7,5 saat). Fazla mesai saatlik ücret üzerinden hesaplanır.</dd></div>
+   <div id="g-fm"><dt>Fazla mesai</dt><dd>Haftalık 45 saati aşan çalışma. Her saati için saatlik ücretin 1,5 katı (%50 zamlı) ödenir. Yılda en fazla 270 saat yapılabilir. Sözleşmende haftalık süre 45 saatten azsa, 45 saate kadar olan kısım “fazla süreli çalışma”dır ve 1,25 katı (%25 zamlı) ödenir. İstersen ücret yerine her fazla mesai saati için 1,5 saat izin de kullanabilirsin.</dd></div>
+   <div id="g-pz"><dt>Pazar (hafta tatili) çalışması</dt><dd>Pazar senin hafta tatilin ve o günün ücreti aylığına zaten dahil. O gün çalışırsan ek olarak 1,5 günlük ücret alırsın; bu, 7,5 saatlik %50 zamlı mesaiye eşittir. Pazar çalıştığın saatleri ayrıca fazla mesaiye yazma, iki kez sayılır.</dd></div>
+   <div id="g-ub"><dt>Resmî tatil çalışması</dt><dd>Ulusal bayram ve genel tatillerde (ör. 1 Ocak, 23 Nisan, 1 Mayıs, bayramlar) çalışırsan, o günün ücretine ek olarak bir günlük ücret daha alırsın (İş Kanunu md. 47). O gün 7,5 saati aşan kısım ayrıca fazla mesaidir.</dd></div>
+   <div id="g-im"><dt>İşyeri mesai ödemesi</dt><dd>Kanundaki saat hesabı yerine işyerinin kendi kuralıyla ödediği mesai, ör. gece 00:00'dan sonra çıkınca sabit 3.000 TL. Elden ödeniyorsa kesinti yapılmaz ama SGK'ya bildirilmediği için emekliliğine yansımaz. Kanuna göre ise geç kaldığın her saat, saatlik ücretin 1,5 katıyla ödenmelidir; işyerinin ödediği bundan azsa aradaki fark senin alacağındır.</dd></div>
+   <div id="g-g45"><dt>Haftalık 45 saat sınırı</dt><dd>Kanuna göre haftalık çalışma en fazla 45 saattir; molalar çalışmadan sayılmaz. 6 gün 08:30–17:30 çalışıp günde 1 saat mola veriyorsan haftada 48 saat çalışıyorsun; aradaki 3 saat de fazla mesaidir. Sözleşmende “fazla mesai ücrete dahildir” yazıyorsa yılda 270 saate kadarı maaşa dahil sayılabilir.</dd></div>
+   <div id="g-g11"><dt>Günlük 11 saat sınırı</dt><dd>Kanuna göre günde en fazla 11 saat çalışılabilir, molalar hariç. 08:30'da başlayıp 1 saat mola veriyorsan bu sınır 20:30'da doluyor. Fazla mesai için yazılı onayın alınmalı ve yılda 270 saati geçmemeli.</dd></div>
+   <div id="g-hak"><dt>Ödenmeyen mesai için hakların</dt><dd>Ödenmeyen fazla mesai ücreti için 5 yıl içinde hak arayabilirsin. Her gün giriş ve çıkış saatini not et; kart, turnike ve kamera kayıtları, mesajlar ve tanıklar ispatta işe yarar. Ücretsiz bilgi için ALO 170'i arayabilirsin.</dd></div>
+  </dl>
+ </div>
+</section>
+
+<footer class="band alt">
+ <div class="wrap foot">
+  <p>Sonuçlar tahminidir, resmî bordronun yerine geçmez. Yıl başından beri her ay aynı maaşı aldığın varsayılır; engelli indirimi, emekli (SGDP) kesintisi, prim ve ikramiye gibi ek ödemeler hesaba katılmaz.</p>
+  <p>Kaynaklar: <a href="https://www.alomaliye.com/2025/12/31/2026-yili-vergi-dilimleri/">2026 gelir vergisi tarifesi</a> · <a href="https://www.alomaliye.com/2026/07/29/sgk-primleri-rehberi-2026/">2026 SGK primleri ve tavan</a> · <a href="https://www.tgrthaber.com/ekonomi/milyonlarca-calisani-dogrudan-ilgilendiriyor-2027-gelir-vergisi-dilimleri-belli-old-3374540">2027 dilim tahmini</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const MON=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const DEF={
+ 2026:{mw:28075.5,sgk:14,iss:1,dm:7.59,tav:9,b1:190000,b2:400000,b3:1500000,b4:5300000},
+ 2027:{mw:36500,sgk:14,iss:1,dm:7.59,tav:9,b1:240000,b2:500000,b3:1900000,b4:6700000}
+};
+const PAYS=[['0','Sadece asgari',0,''],['1/4','+ 1/4',1/4,'dörtte biri'],['1/3','+ 1/3',1/3,'üçte biri'],['1/2','+ 1/2',1/2,'yarısı'],['c','Özel %',null,'']];
+const SET=[['sgk','SGK işçi payı (%)'],['iss','İşsizlik işçi payı (%)'],['dm','Damga vergisi (binde)'],['tav','SGK tavanı (asgari brütün katı)'],['b1','%15 diliminin sonu (TL)',1],['b2','%20 diliminin sonu (TL)',1],['b3','%27 diliminin sonu (TL)',1],['b4','%35 diliminin sonu (TL)',1]];
+const LIM={d:29,ot:300,sun:5,hol:15};
+const LOG0=()=>['22:00','23:00','00:00','01:00','02:00'].map(t=>({t,n:0}));
+const KEY='maas-hesap-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const nf=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const nf1=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const nfx=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2});
+const tl=v=>nf.format(v)+' TL';
+const sg=v=>v<0?'−'+nf.format(-v):nf.format(v);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const T=k=>{const e=document.querySelector('#g-'+k+' dd');return e?e.textContent.replace(/\s+/g,' ').trim():''};
+const now=new Date(),cy=now.getFullYear(),cm=now.getMonth()+1;
+
+let st={y:cy>=2027?2027:2026,mode:'mw',pay:'1/3',cp:'33,33',ref:'net',amt:'43.000',aref:'gross',d:0,ot:0,otr:'1.5',sun:0,hol:0,ws:'08:30',we:'17:30',br:60,wd:6,cut:'00:00',flat:3000,mp:'cash',log:LOG0(),
+ m:{2026:cy===2026?cm:12,2027:cy===2027?cm:1},set:clone(DEF)};
+try{
+ const s=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(s&&typeof s==='object'){
+  st={...st,...s,m:{...st.m,...(s.m||{})},set:{2026:{...DEF[2026],...((s.set||{})[2026]||{})},2027:{...DEF[2027],...((s.set||{})[2027]||{})}}};
+ }
+}catch(e){}
+for(const k of['d','ot','sun','hol'])st[k]=Math.min(LIM[k],Math.max(0,+st[k]||0));
+if(!Array.isArray(st.log))st.log=LOG0();
+st.log=st.log.filter(r=>r&&typeof r.t==='string').map(r=>({t:r.t,n:Math.min(31,Math.max(0,+r.n||0))}));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+// "43 bin", "43.000", "43000", "28.075,50", "28" (= 28 bin) gibi yazımları okur
+function parse(raw,auto=true){
+ let s=String(raw??'').toLowerCase().replace(/tl|₺|\s/g,'');
+ let mul=1;
+ if(s.endsWith('milyon')){mul=1e6;s=s.slice(0,-6)}
+ else if(s.endsWith('bin')){mul=1e3;s=s.slice(0,-3)}
+ if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+ else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ let v=Number(s);
+ if(!s||!isFinite(v)||v<0)return NaN;
+ if(!(mul===1e3&&v>=1000))v*=mul;
+ if(auto&&mul===1&&v>0&&v<1000)v*=1000;
+ return r2(v);
+}
+
+const toMin=v=>{const a=/^(\d{1,2}):(\d{2})/.exec(v||'');return a?(+a[1])*60+(+a[2]):NaN};
+const fmtT=x=>{x=((Math.round(x)%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+const fmtH=h=>{const t=Math.round(h*60),a=Math.floor(t/60),b=t%60;return(a?a+' sa':'')+(a&&b?' ':'')+(b?b+' dk':'')||'0 sa'};
+const shift=(x,s)=>x<=s?x+1440:x;
+// işyerinin kuralıyla ödenen mesai: çıkış saatlerine göre say
+function mlog(){
+ const s=isFinite(toMin(st.ws))?toMin(st.ws):510,e=isFinite(toMin(st.we))?shift(toMin(st.we),s):1050;
+ const cut=isFinite(toMin(st.cut))?shift(toMin(st.cut),s):1440,br=+st.br||0;
+ let days=0,hours=0,paidN=0,unH=0,unD=0,over11=0;
+ const rows=st.log.map(r=>{
+  const x0=toMin(r.t),ok=isFinite(x0),x=ok?shift(x0,s):0;
+  const ex=ok?Math.max(0,x-e)/60:0,pd=ok&&ex>0&&x>cut,n=+r.n||0,wk=ok?(x-s-br)/60:0;
+  if(ex>0){days+=n;hours+=n*ex;if(pd)paidN+=n;else{unH+=n*ex;unD+=n}}
+  if(n&&wk>11)over11+=n;
+  return{ok,ex,pd,wk};
+ });
+ return{rows,days,hours,paidN,paid:r2(paidN*(+st.flat||0)),unH,unD,over11,s,e,br,cut,lim:s+br+660};
+}
+function P(y){
+ const s=st.set[y];
+ const mwG=r2(s.mw/(1-(s.sgk+s.iss)/100));
+ return{...s,mwG,dmR:s.dm/1000,br:[[s.b1,.15],[s.b2,.2],[s.b3,.27],[s.b4,.35],[Infinity,.4]]};
+}
+function tax(x,br){
+ let t=0,prev=0;
+ for(const[l0,r]of br){const l=Math.max(l0,prev);if(x<=prev)break;t+=(Math.min(x,l)-prev)*r;prev=l}
+ return t;
+}
+function fullBase(G,p){const fb=Math.min(G,p.mwG*p.tav);return G-r2(fb*p.sgk/100)-r2(fb*p.iss/100)}
+// G: tam ay brüt, m: ay (1-12), w: ücretli gün, cp: önceki ayların birikmiş matrahı, X: ek brüt (mesai vb.)
+function calc(G,m,w,p,cp,X=0){
+ const f=w/30,g0=r2(G*f),g=r2(g0+X);
+ const sb=Math.min(g,p.mwG*p.tav*f);
+ const sgk=r2(sb*p.sgk/100),iss=r2(sb*p.iss/100);
+ const base=g-sgk-iss;
+ if(cp==null)cp=fullBase(G,p)*(m-1);
+ const hes=r2(tax(cp+base,p.br)-tax(cp,p.br));
+ const mwb=p.mwG-r2(p.mwG*p.sgk/100)-r2(p.mwG*p.iss/100);
+ const mcp=mwb*(m-1);
+ const ist=r2(tax(mcp+mwb*f,p.br)-tax(mcp,p.br));
+ const gv=Math.max(0,r2(hes-ist));
+ const dv=Math.max(0,r2(r2(g*p.dmR)-r2(p.mwG*f*p.dmR)));
+ const net=r2(g-sgk-iss-gv-dv);
+ return{G,g0,g,X,w,sgk,iss,hes,ist,gv,dv,net};
+}
+// netten brüte (tam ay)
+function solve(net,m,p,cp){
+ let lo=0,hi=Math.max(net*2,1000);
+ while(calc(hi,m,30,p,cp).net<net)hi*=2;
+ for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(calc(mid,m,30,p,cp).net<net)lo=mid;else hi=mid}
+ let best=r2(hi),bd=Infinity;
+ for(const c of[r2(hi)-.01,r2(hi),r2(hi)+.01]){const d=Math.abs(calc(c,m,30,p,cp).net-net);if(d<bd){bd=d;best=r2(c)}}
+ return best;
+}
+// net sabitse: her ayın brütü, önceki ayların gerçek matrahıyla bulunur
+function netPath(amt,p){
+ const out=[];let cp=0;
+ for(let k=1;k<=12;k++){const G=solve(amt,k,p,cp);out.push({G,cp});cp+=fullBase(G,p)}
+ return out;
+}
+function frac(){
+ const p=PAYS.find(x=>x[0]===st.pay);
+ if(!p||p[2]===null){const v=Number(String(st.cp).replace(',','.'));return isFinite(v)&&v>=0?v/100:0}
+ return p[2];
+}
+function payName(){
+ const p=PAYS.find(x=>x[0]===st.pay);
+ return p&&p[2]!==null?p[3]:'%'+nfx.format(frac()*100)+"'i";
+}
+function payShort(){
+ const p=PAYS.find(x=>x[0]===st.pay);
+ return p&&p[2]!==null?p[1].replace(' ',''):'+%'+nfx.format(frac()*100);
+}
+function info(y,mo){
+ const p=P(y),m=mo||st.m[y];
+ let amt,ref;
+ if(st.mode==='mw'){amt=r2(p.mwG*(1+frac()));ref=st.pay==='0'?'gross':st.ref}
+ else{amt=parse(st.amt);ref=st.aref}
+ if(!(amt>0))return null;
+ if(ref==='gross')return{p,m,amt,ref,G:amt};
+ const path=netPath(amt,p);
+ return{p,m,amt,ref,path,G:path[m-1].G,cp:path[m-1].cp};
+}
+// fazla mesai, Pazar ve resmî tatil: brüt maaşta brüt saatlikten, net maaşta net saatlikten
+function extras(I,w,o,rate){
+ o=o||{ot:st.ot,sun:st.sun,hol:st.hol};
+ const{p,m,G,cp}=I,r=rate||+st.otr;
+ const base=calc(G,m,w,p,cp,0);
+ const per=I.ref==='gross'?G:I.amt;
+ const hr=per/225,dy=per/30;
+ const raw=[['fm',r2(hr*r*o.ot)],['pz',r2(dy*1.5*o.sun)],['ub',r2(dy*o.hol)]].filter(x=>x[1]>0);
+ const sum=raw.reduce((a,x)=>a+x[1],0);
+ if(!sum)return{base,tot:base,items:[],add:0,hr,dy};
+ let X,items;
+ if(I.ref==='gross'){X=r2(sum);items=raw}
+ else{
+  const target=r2(base.net+sum);
+  let lo=0,hi=sum*2;
+  while(calc(G,m,w,p,cp,hi).net<target)hi*=2;
+  for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(calc(G,m,w,p,cp,mid).net<target)lo=mid;else hi=mid}
+  X=r2(hi);
+  items=raw.map(([k,v])=>[k,r2(X*v/sum)]);
+ }
+ const tot=calc(G,m,w,p,cp,X);
+ return{base,tot,items,add:r2(tot.net-base.net),hr,dy};
+}
+const LBL={
+ fm:()=>`Fazla mesai (${nfx.format(st.ot)} saat, %${st.otr==='1.25'?25:50} zamlı)`,
+ pz:()=>`Pazar çalışması (${st.sun} gün)`,
+ ub:()=>`Resmî tatil çalışması (${st.hol} gün)`
+};
+function desc(I){
+ if(st.mode==='amt')return tl(I.amt)+(I.ref==='net'?' net':' brüt');
+ if(st.pay==='0')return 'asgari ücret';
+ return 'asgari brüt '+payShort()+', '+(I.ref==='net'?'elime geçen':'brüt')+' olarak';
+}
+function press(id,k,val){for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[k]===String(val)))}
+
+// sabit parçalar
+$('payChips').innerHTML=PAYS.map(p=>`<button type="button" data-p="${p[0]}">${p[1]}</button>`).join('');
+$('month').innerHTML=MON.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
+for(const d of document.querySelectorAll('.why[data-t]'))
+ d.insertAdjacentHTML('beforeend',d.dataset.t.split(' ').map(k=>`<p><b>${esc(document.querySelector('#g-'+k+' dt')?.textContent||'')}:</b> ${esc(T(k))}</p>`).join(''));
+function fmtSet(k,v){return SET.find(s=>s[0]===k)[2]?nfx.format(v):String(v).replace('.',',')}
+function drawSet(){
+ $('setT').innerHTML='<colgroup><col class="c1"><col><col></colgroup><thead><tr><th>Oran</th><th>2026</th><th>2027 tahmini</th></tr></thead><tbody>'+
+  SET.map(([k,l])=>`<tr><td>${l}</td>${[2026,2027].map(y=>`<td><input id="s-${y}-${k}" data-y="${y}" data-k="${k}" inputmode="decimal" aria-label="${l} ${y}" value="${fmtSet(k,st.set[y][k])}"></td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+drawSet();
+function drawLog(){
+ $('log').innerHTML=st.log.map((r,i)=>`<div class="lr"><input type="time" id="lt-${i}" data-i="${i}" value="${esc(r.t)}" aria-label="Çıkış saati"><div class="step"><button type="button" data-li="${i}" data-d="-1" aria-label="Gün azalt">−</button><output id="ln-${i}">${r.n}</output><button type="button" data-li="${i}" data-d="1" aria-label="Gün artır">+</button></div><button type="button" class="x" data-rm="${i}" aria-label="Bu saati sil">×</button><small id="lr-${i}"></small></div>`).join('');
+}
+drawLog();
+for(const k of['ws','we','cut'])$(k).value=st[k];
+$('br').value=st.br;$('wd').value=st.wd;$('flat').value=nfx.format(st.flat);
+$('cp').value=st.cp;
+$('amt').value=st.amt;
+$('ot').value=nfx.format(st.ot);
+$('mw27').value=nfx.format(st.set[2027].mw);
+
+let last='';
+function render(){
+ press('yearSeg','y',st.y);press('modeSeg','m',st.mode);press('refSeg','r',st.ref);press('amtRefSeg','r',st.aref);press('payChips','p',st.pay);press('otrSeg','r',st.otr);press('mpSeg','r',st.mp);
+ $('mwBox').hidden=st.mode!=='mw';$('amtBox').hidden=st.mode!=='amt';
+ $('customWrap').hidden=st.pay!=='c';$('refWrap').hidden=st.pay==='0';
+ $('month').value=st.m[st.y];
+ $('o-d').textContent=st.d;$('o-sun').textContent=st.sun;$('o-hol').textContent=st.hol;
+
+ const p=P(st.y);
+ const extra=r2(p.mwG*frac());
+ $('payHint').textContent=st.pay==='0'
+  ?`${st.y} asgari ücret: brüt ${tl(p.mwG)}, ele geçen ${tl(p.mw)}.`
+  :`${st.y} asgari brüt ${tl(p.mwG)} + ${payName()} ${tl(extra)} = ${tl(r2(p.mwG+extra))}`;
+ const av=parse(st.amt);
+ $('amtHint').textContent=av>0?'= '+tl(av):'Bir tutar yaz, ör. 43.000 ya da 43 bin.';
+
+ // asgari ücret bölümü
+ const p6=P(2026),p7=P(2027);
+ const kv=rows=>rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+ $('mw26').innerHTML=kv([['Net (ele geçen)',tl(p6.mw)],['Brüt',tl(p6.mwG)],['Eklenen (SGK + işsizlik)',tl(r2(p6.mwG-p6.mw))],['Günlük net',tl(p6.mw/30)],['Saatlik brüt',tl(p6.mwG/225)]]);
+ $('mw27o').innerHTML=kv([['Brüt',tl(p7.mwG)],['Eklenen (SGK + işsizlik)',tl(r2(p7.mwG-p7.mw))],['Zam oranı','%'+nf1.format((p7.mw/p6.mw-1)*100)],['Günlük net',tl(p7.mw/30)],['Saatlik brüt',tl(p7.mwG/225)]]);
+ const v27=parse($('mw27').value);
+ $('mw27Hint').textContent=v27>0?'= '+tl(v27):'Bir tutar yaz, ör. 36.500';
+
+ const I=info(st.y);
+ if(!I){
+  $('oNet').textContent='—';$('oGross').textContent='—';
+  for(const id of['oSub','oDay','monNote'])$(id).textContent='';
+  $('oRows').innerHTML='';$('cmp').innerHTML='';$('mon').innerHTML='';$('otOut').innerHTML='';$('logOut').innerHTML='';$('nrmOut').textContent='';last='';
+  return;
+ }
+ const{G,m,cp}=I,w=30-st.d,r=+st.otr;
+ const E=extras(I,w),M=mlog();
+ let c=E.tot,cash=0,imNet=0;
+ if(M.paid>0){
+  if(st.mp==='cash'){cash=M.paid;imNet=M.paid}
+  else{c=calc(G,m,w,p,cp,r2(E.tot.X+M.paid));imNet=r2(c.net-E.tot.net)}
+ }
+ const net=r2(c.net+cash);
+ const full=calc(G,m,30,p,cp);
+ $('oNet').textContent=nf.format(net);
+ $('oGross').textContent=nf.format(c.g);
+ $('oSub').innerHTML=`${MON[m-1]} ${st.y} · ${w} gün · ${desc(I)}`+(E.items.length?' · ek çalışma dahil':'')+(M.paid?' · işyeri mesaisi dahil':'')+(st.y===2027?` · asgari ücret <a href="#asgari">${nf.format(p.mw)} TL net</a> varsayıldı`:'');
+
+ // döküm
+ const open=new Set([...$('oRows').querySelectorAll('details[open]')].map(d=>d.dataset.k));
+ const pct=v=>Math.min(100,Math.abs(v)/c.g*100).toFixed(1);
+ const R=[
+  [E.items.length||(M.paid&&!cash)?'Maaş (brüt)':'Brüt maaş',c.g0,'var(--blue)','brut'],
+  ...E.items.map(([k,v])=>[LBL[k](),v,'var(--teal)',k]),
+  ...(M.paid&&!cash?[[`İşyeri mesai ödemesi (${M.paidN} gece)`,M.paid,'var(--teal)','im']]:[]),
+  [`SGK primi (%${nfx.format(p.sgk)})`,-c.sgk,'var(--red)','sgk'],
+  [`İşsizlik primi (%${nfx.format(p.iss)})`,-c.iss,'var(--red)','iss'],
+  ['Gelir vergisi',-c.gv,'var(--red)','gv',c.hes>0?`hesaplanan ${tl(c.hes)} − asgari ücret istisnası ${tl(Math.min(c.ist,c.hes))}`:''],
+  ['Damga vergisi',-c.dv,'var(--red)','dv',c.dv>0?'asgari ücreti aşan kısımdan':''],
+  ...(cash?[[`Elden mesai ödemesi (${M.paidN} gece)`,cash,'var(--teal)','im','kesinti yapılmaz, bordroda görünmez']]:[]),
+  ['Ele geçen',net,'var(--yel)','net','','tot']
+ ];
+ const ex=k=>k==='gv'?T('gv')+' '+T('ist'):k==='sgk'?T('sgk')+' '+T('tavan'):T(k);
+ $('oRows').innerHTML=R.map(([l,v,col,k,s,cls])=>`<li${cls?` class="${cls}"`:''}><details data-k="${k}"${open.has(k)?' open':''}><summary><span>${l}<span class="qi" aria-hidden="true">?</span></span><span class="v">${sg(v)}</span>${s?`<small>${s}</small>`:''}<span class="bar"><i style="width:${pct(v)}%;background:${col}"></i></span></summary><p class="exp">${esc(ex(k))}</p></details></li>`).join('');
+ if(c.gv===0&&c.dv===0&&G<=p.mwG*1.0001&&!E.items.length&&!M.paid)$('oRows').insertAdjacentHTML('beforeend','<li class="info"><small>Asgari ücretten gelir ve damga vergisi alınmaz; brüt ile net arasındaki farkın tamamı SGK ve işsizlik priminden gelir.</small></li>');
+
+ const one=calc(G,m,29,p,cp);
+ $('oDay').innerHTML=st.d===0
+  ?`<span>1 gün iş olmazsa ele geçen yaklaşık <b>${tl(r2(full.net-one.net))}</b> azalır, SGK'ya 29 gün bildirilir. Ücretsiz gün sayısını değiştirerek deneyebilirsin.</span>`
+  :(()=>{const fn=extras(I,30).tot.net;return`<span>${st.d} gün ücretsiz olduğu için ele geçen <b>${tl(r2(fn-E.tot.net))}</b> azaldı. SGK'ya ${w} gün bildirilir.</span>`})();
+
+ // fazla mesai bölümü
+ const unit=I.ref==='gross'?'brüt':'net';
+ const L=[`<span>Günlük ücretin ${tl(full.net/30)} net, ${tl(G/30)} brüt. Saatlik ücretin ${tl(full.net/225)} net, ${tl(G/225)} brüt.</span>`,
+  `<span>1 saat fazla mesai (%${st.otr==='1.25'?25:50} zamlı): <b>${tl(E.hr*r)}</b> ${unit}. 1 Pazar günü: <b>${tl(E.dy*1.5)}</b> ${unit}. 1 resmî tatil günü: <b>${tl(E.dy)}</b> ${unit}.</span>`];
+ if(E.items.length)L.push(`<span>Bu ay ek çalışma eline yaklaşık <b class="up">+${tl(E.add)}</b> ekler: ele geçen ${tl(E.base.net)} yerine <b>${tl(E.tot.net)}</b> olur.</span>`);
+ else{const s10=extras(I,w,{ot:10,sun:0,hol:0});L.push(`<span>Örneğin 10 saat fazla mesai eline yaklaşık <b class="up">+${tl(s10.add)}</b> ekler.</span>`)}
+ if(I.ref==='net')L.push('<span>Maaşın net konuşulduğu için ek çalışmayı da net ücretinden hesapladık; vergisini işveren öder. Bordronda farklıysa “Brüt” seçerek karşılaştır.</span>');
+ else if(E.items.length&&E.tot.gv>full.gv)L.push('<span>Fazla mesai asgari ücret istisnasına girmez; tamamından SGK ve vergi kesilir, bu yüzden brütünden az eline geçer.</span>');
+ if(st.ot>22.5)L.push('<span>Yasal sınır: yılda en fazla 270 saat fazla mesai (ayda ortalama 22,5 saat).</span>');
+ $('otOut').innerHTML=L.join('');
+
+ // işyerinin ödediği mesai
+ const legal=h=>h>0?extras(I,w,{ot:h,sun:0,hol:0},1.5).add:0;
+ const dH=Math.max(0,(M.e-M.s-M.br)/60),wk=dH*(+st.wd||0),over=wk-45;
+ $('nrmOut').innerHTML=`Normal çalışman: ${st.wd} gün × ${fmtH(dH)} = <b>${nfx.format(r2(wk))} saat</b> / hafta. `+(over>0.01
+  ?`Kanuni sınır 45 saat; aradaki <b class="bad">${nfx.format(r2(over))} saat</b> de fazla mesaidir. Bu ayda yaklaşık ${fmtH(over*52/12)} eder; kanuna göre eline yaklaşık <b>${tl(legal(over*52/12))}</b> daha geçmesi gerekirdi.`
+  :'Kanuni 45 saat sınırını aşmıyor.');
+ st.log.forEach((r,i)=>{
+  const R0=M.rows[i],o=$('lr-'+i),n=$('ln-'+i);if(!o)return;
+  n.textContent=r.n;
+  o.className=R0.pd?'pd':R0.ex>0?'bad':'';
+  o.textContent=!R0.ok?'Saat seç':R0.ex===0?'Mesai bitişinden önce':`${fmtH(R0.ex)} fazla mesai · ${R0.pd?'işyeri '+tl(+st.flat||0)+' öder':'ödenmiyor'} · kanuna göre ${tl(legal(R0.ex))}`;
+ });
+ const LG=[];
+ if(M.days>0){
+  const lg=legal(M.hours),diff=r2(lg-imNet);
+  LG.push(`<span>Bu ay <b>${M.days} gün</b> geç çıktın, toplam <b>${fmtH(M.hours)}</b> fazla kaldın.</span>`);
+  LG.push(`<span>İşyeri ödüyor: ${M.paidN} gece × ${tl(+st.flat||0)} = <b>${tl(M.paid)}</b>${M.paid&&!cash?`; bordroya eklendiği için kesintiler düşünce eline ${tl(imNet)} geçer`:M.paid?', elden':''}.</span>`);
+  if(M.unD)LG.push(`<span>Hiç ödenmeyen: <b class="bad">${fmtH(M.unH)}</b> (${fmtT(M.cut)}'dan önce çıktığın ${M.unD} gün).</span>`);
+  LG.push(`<span>Kanuna göre bu ${fmtH(M.hours)} için saatlik ücretin 1,5 katı ödenmeli; eline yaklaşık <b>${tl(lg)}</b> geçerdi.</span>`);
+  LG.push(diff>0
+   ?`<span>Fark: ayda <b class="bad">${tl(diff)}</b> eksik ödeniyor.</span>`
+   :`<span>Bu ay işyerinin ödediği, kanuna göre hesaplanandan ${tl(-diff)} fazla.</span>`);
+ }else{
+  const x=shift(1380,M.s),ex=Math.max(0,x-M.e)/60,pd=x>M.cut;
+  LG.push(`<span>Çıkış saatlerini sayınca burada ne aldığın, kanuna göre ne alman gerektiği ve fark görünür.</span>`);
+  if(ex>0)LG.push(`<span>Örneğin 23:00'te çıktığın bir gün ${fmtH(ex)} fazla mesaidir: kanuna göre eline yaklaşık <b>${tl(legal(ex))}</b> geçmesi gerekir, işyerinin kuralına göre <b>${pd?tl(+st.flat||0):'0 TL'}</b> alıyorsun.</span>`);
+ }
+ if(M.over11)LG.push(`<span class="bad">${fmtT(M.s)}'da başlayıp ${fmtT(M.lim)}'dan sonra çıkmak kanuni günlük 11 saat sınırını aşıyor; bu ay ${M.over11} gün böyle oldu.</span>`);
+ $('logOut').innerHTML=LG.join('');
+
+ // 2026 → 2027 karşılaştırma
+ let cmpTxt='';
+ if(st.mode==='mw'){
+  const A=info(2026),B=info(2027),Z=info(2027,12);
+  const n=X=>X.ref==='net'?X.amt:calc(X.G,X.m,30,X.p).net;
+  const na=n(A),nb=n(B),nz=n(Z);
+  const list=[[`${MON[A.m-1]} 2026`,na],[`${MON[B.m-1]} 2027`,nb]];
+  const late=B.m!==12&&Math.abs(nz-nb)>=1;
+  if(late)list.push(['Aralık 2027',nz]);
+  const mx=Math.max(...list.map(x=>x[1]));
+  const up=nb-na;
+  $('cmp').innerHTML=`<h3>2027'de ne değişir?</h3><div class="cmp">${list.map(([l,v])=>`<div class="cr"><span>${l}</span><span class="track"><i style="width:${(v/mx*100).toFixed(1)}%;background:var(--teal)"></i></span><span class="v">${nf.format(v)}</span></div>`).join('')}</div>
+  <p class="sub">Asgari ücret ${nf.format(p7.mw)} TL net olursa ${MON[B.m-1]} 2027'de ele geçen <b class="up">${up>=0?'+':'−'}${tl(Math.abs(r2(up)))}</b> (%${nf1.format((nb/na-1)*100)}) ${up>=0?'artar':'azalır'}.${late?` Yıl içinde vergi biriktikçe Aralık 2027'de ${tl(nz)} olur; yılbaşı farkının bir kısmı vergi diliminin sıfırlanmasından gelir.`:''} Tam ay, fazla mesai hariç.</p>`;
+  cmpTxt=`\n${MON[B.m-1]} 2027 (asgari ${nf.format(p7.mw)} TL net olursa, mesai hariç): ${tl(nb)} ele geçer`;
+ }else $('cmp').innerHTML='';
+
+ // ay ay
+ const rows=[];
+ for(let k=1;k<=12;k++)rows.push({k,v:I.ref==='gross'?calc(I.G,k,30,p).net:I.path[k-1].G});
+ const vs=rows.map(x=>x.v),mx=Math.max(...vs),mn=Math.min(...vs);
+ $('hMon').textContent=I.ref==='gross'?`${st.y} ay ay ele geçen`:`${st.y} ay ay brüt`;
+ $('monNote').textContent=(mx-mn<1
+  ?(I.ref==='gross'?'Bu maaşta her ay aynı tutar eline geçer.':'Bu maaşta brüt her ay aynıdır.')
+  :I.ref==='gross'
+   ?`Vergi matrahı yıl içinde biriktiği için bazı aylarda daha az eline geçer. En düşük ${MON[vs.indexOf(mn)]} (${tl(mn)}), en yüksek ${MON[vs.indexOf(mx)]} (${tl(mx)}).`
+   :`Elime geçen ${tl(I.amt)} sabit kalırken vergi farkını işveren öder, bu yüzden brüt aydan aya değişir.`)
+  +' Fazla mesai ve ücretsiz gün dahil değil. Bir aya dokununca üstteki sonuç o aya göre hesaplanır.';
+ $('mon').innerHTML=rows.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="${x.k===m}"><span>${MON[x.k-1]}</span><span class="track"><i style="width:${(x.v/mx*100).toFixed(1)}%"></i></span><span class="v">${nf.format(x.v)}</span></button>`).join('');
+
+ last=`Maaş özeti: ${MON[m-1]} ${st.y}, ${w} gün (${desc(I)})\n`+
+  R.map(([l,v])=>`${l}: ${sg(v)} TL`).join('\n')+cmpTxt;
+}
+
+const go=()=>{save();render()};
+$('yearSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.y=+b.dataset.y;go()}});
+$('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.mode=b.dataset.m;go()}});
+$('payChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.pay=b.dataset.p;go();if(st.pay==='c')$('cp').focus()}});
+$('refSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.ref=b.dataset.r;go()}});
+$('amtRefSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.aref=b.dataset.r;go()}});
+$('otrSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.otr=b.dataset.r;go()}});
+$('cp').addEventListener('input',e=>{st.cp=e.target.value;go()});
+$('amt').addEventListener('input',e=>{st.amt=e.target.value;go()});
+$('ot').addEventListener('input',e=>{const v=parse(e.target.value,false);st.ot=isFinite(v)?Math.min(LIM.ot,v):0;go()});
+$('ot').addEventListener('change',e=>{e.target.value=nfx.format(st.ot)});
+$('month').addEventListener('change',e=>{st.m[st.y]=+e.target.value;go()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-f]');if(!b)return;
+ const f=b.dataset.f;
+ st[f]=Math.min(LIM[f],Math.max(0,r2((+st[f]||0)+ +b.dataset.d)));
+ if(f==='ot')$('ot').value=nfx.format(st.ot);
+ go();
+});
+$('mpSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.mp=b.dataset.r;go()}});
+for(const k of['ws','we','cut'])$(k).addEventListener('change',e=>{if(e.target.value){st[k]=e.target.value;go()}});
+$('br').addEventListener('input',e=>{const v=parseInt(e.target.value,10);st.br=isFinite(v)?Math.min(300,Math.max(0,v)):0;go()});
+$('wd').addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(v>=1&&v<=7){st.wd=v;go()}});
+$('flat').addEventListener('input',e=>{const v=parse(e.target.value,false);st.flat=isFinite(v)?v:0;go()});
+$('log').addEventListener('change',e=>{const i=e.target.dataset.i;if(i!=null&&e.target.value){st.log[+i].t=e.target.value;go()}});
+$('log').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rm!=null){st.log.splice(+b.dataset.rm,1);drawLog();go();return}
+ const r=st.log[+b.dataset.li];if(!r)return;
+ r.n=Math.min(31,Math.max(0,r.n+ +b.dataset.d));go();
+});
+$('addT').addEventListener('click',()=>{
+ const lastT=st.log.length?toMin(st.log[st.log.length-1].t):1260;
+ st.log.push({t:fmtT((isFinite(lastT)?lastT:1260)+60),n:0});drawLog();go();
+ $('lt-'+(st.log.length-1)).focus();
+});
+$('mon').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.m[st.y]=+b.dataset.k;go()}});
+$('mw27').addEventListener('input',e=>{const v=parse(e.target.value);if(v>0){st.set[2027].mw=v;go()}else render()});
+$('setT').addEventListener('change',e=>{
+ const t=e.target;if(!t.dataset.k)return;
+ const v=parse(t.value,false);
+ if(isFinite(v)&&v>=0)st.set[t.dataset.y][t.dataset.k]=v;
+ t.value=fmtSet(t.dataset.k,st.set[t.dataset.y][t.dataset.k]);
+ go();
+});
+$('reset').addEventListener('click',()=>{st.set=clone(DEF);drawSet();$('mw27').value=nfx.format(st.set[2027].mw);go()});
+$('copy').addEventListener('click',async()=>{
+ const msg=$('copyMsg');
+ try{await navigator.clipboard.writeText(last);msg.textContent=' Kopyalandı.'}
+ catch(e){msg.textContent=' Kopyalanamadı.'}
+});
+render();
+}
+</script>
+</body>
+</html>
